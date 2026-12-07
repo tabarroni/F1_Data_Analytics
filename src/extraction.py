@@ -5,21 +5,20 @@ import time
 import requests
 
 # =====================================
-# CONFIGURACION DEL PROYECTO
+# CONFIGURACION
 # =====================================
 
 BASE_URL = "https://api.jolpi.ca/ergast/f1"
-
-# Comenzamos con una sola temporada
 TEMPORADAS = [2025]
 
-# Directorio donde guardaremos los datos originales
+LIMIT = 100
+MAX_REINTENTOS = 5
+
 ROOT_DIR = Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT_DIR / "data" / "raw"
 
 RAW_DIR.mkdir(parents=True, exist_ok=True)
 
-# Jolpica requiere identificar nuestra aplicacion
 HEADERS = {
     "User-Agent": "F1DataAnalytics/1.0"
 }
@@ -29,89 +28,163 @@ session.headers.update(HEADERS)
 
 
 # =====================================
-# FUNCION PARA CONSULTAR LA API
+# CONSULTAR API CON REINTENTOS
 # =====================================
 
 def consultar_api(url, params=None):
 
-    respuesta = session.get(
-        url,
-        params=params,
-        timeout=30
-    )
+    for intento in range(MAX_REINTENTOS + 1):
 
-    respuesta.raise_for_status()
+        try:
+            respuesta = session.get(
+                url,
+                params=params,
+                timeout=30
+            )
 
-    return respuesta.json()
+            # Limite de solicitudes
+            if respuesta.status_code == 429:
+
+                if intento == MAX_REINTENTOS:
+                    respuesta.raise_for_status()
+
+                retry_after = respuesta.headers.get("Retry-After")
+
+                try:
+                    espera = float(retry_after)
+                except (TypeError, ValueError):
+                    espera = min(15 * (2 ** intento), 120)
+
+                print(
+                    f"API ocupada (429). "
+                    f"Reintento {intento + 1}/{MAX_REINTENTOS} "
+                    f"en {espera:.1f} segundos..."
+                )
+
+                time.sleep(espera)
+                continue
+
+            # Errores temporales del servidor
+            if respuesta.status_code >= 500:
+
+                if intento == MAX_REINTENTOS:
+                    respuesta.raise_for_status()
+
+                espera = min(5 * (2 ** intento), 60)
+
+                print(f"Error del servidor. Esperando {espera} segundos...")
+                time.sleep(espera)
+                continue
+
+            respuesta.raise_for_status()
+
+            return respuesta.json()
+
+        except requests.exceptions.RequestException:
+
+            if intento == MAX_REINTENTOS:
+                raise
+
+            espera = min(5 * (2 ** intento), 60)
+
+            print(f"Error de conexion. Esperando {espera} segundos...")
+            time.sleep(espera)
+
+    raise RuntimeError("No fue posible consultar la API.")
 
 
 # =====================================
-# EXTRACCION DE UNA TEMPORADA
+# EXTRAER TEMPORADA COMPLETA
 # =====================================
 
 def extraer_temporada(temporada):
 
     print(f"\nExtrayendo temporada {temporada}...")
 
-    # Primero obtenemos el calendario
-    url_calendario = f"{BASE_URL}/{temporada}/races.json"
+    url = f"{BASE_URL}/{temporada}/results.json"
 
-    datos_calendario = consultar_api(
-        url_calendario,
-        params={"limit": 100}
-    )
+    carreras_por_ronda = {}
+    offset = 0
+    total = None
+    pagina = 1
 
-    carreras = datos_calendario["MRData"]["RaceTable"]["Races"]
+    while total is None or offset < total:
 
-    resultados_temporada = []
+        params = {
+            "limit": LIMIT,
+            "offset": offset
+        }
 
-    print(f"Carreras encontradas: {len(carreras)}")
+        datos = consultar_api(url, params)
 
-    # Consultamos los resultados de cada carrera
-    for carrera in carreras:
+        metadata = datos["MRData"]
+        carreras = metadata["RaceTable"]["Races"]
 
-        numero_carrera = carrera["round"]
+        total = int(metadata["total"])
+        limite_real = int(metadata["limit"])
 
-        url_resultados = (
-            f"{BASE_URL}/{temporada}/"
-            f"{numero_carrera}/results.json"
-        )
+        if not carreras:
+            break
 
-        datos_resultados = consultar_api(
-            url_resultados,
-            params={"limit": 100}
-        )
+        # Agrupar los resultados por carrera
+        for carrera in carreras:
 
-        carreras_resultados = (
-            datos_resultados["MRData"]["RaceTable"]["Races"]
-        )
+            ronda = carrera["round"]
 
-        if carreras_resultados:
-            resultados_temporada.append(
-                carreras_resultados[0]
-            )
+            if ronda not in carreras_por_ronda:
+
+                nueva_carrera = dict(carrera)
+                nueva_carrera["Results"] = list(
+                    carrera.get("Results", [])
+                )
+
+                carreras_por_ronda[ronda] = nueva_carrera
+
+            else:
+
+                carreras_por_ronda[ronda]["Results"].extend(
+                    carrera.get("Results", [])
+                )
 
         print(
-            f"Carrera {numero_carrera}: "
-            f"{carrera['raceName']} - OK"
+            f"Pagina {pagina} procesada | "
+            f"Carreras acumuladas: {len(carreras_por_ronda)}"
         )
 
-        # Pausa prudente entre consultas
-        time.sleep(0.3)
+        offset += limite_real
+        pagina += 1
+
+        # Evitar solicitudes demasiado seguidas
+        if offset < total:
+            time.sleep(1.2)
+
+    # Ordenar las carreras por ronda
+    resultados_ordenados = sorted(
+        carreras_por_ronda.values(),
+        key=lambda carrera: int(carrera["round"])
+    )
+
+    total_resultados = sum(
+        len(carrera["Results"])
+        for carrera in resultados_ordenados
+    )
 
     # =================================
-    # GUARDAR LOS DATOS EN JSON
+    # GUARDAR JSON
     # =================================
-
-    archivo_salida = RAW_DIR / f"resultados_f1_{temporada}.json"
 
     datos_finales = {
         "season": temporada,
-        "total_races": len(resultados_temporada),
-        "races": resultados_temporada
+        "total_races": len(resultados_ordenados),
+        "total_results": total_resultados,
+        "races": resultados_ordenados
     }
 
-    with open(archivo_salida, "w", encoding="utf-8") as archivo:
+    archivo_salida = RAW_DIR / f"resultados_f1_{temporada}.json"
+    archivo_temporal = RAW_DIR / f"resultados_f1_{temporada}.tmp"
+
+    with open(archivo_temporal, "w", encoding="utf-8") as archivo:
+
         json.dump(
             datos_finales,
             archivo,
@@ -119,9 +192,14 @@ def extraer_temporada(temporada):
             indent=4
         )
 
-    print("\nExtraccion completada.")
-    print(f"Carreras guardadas: {len(resultados_temporada)}")
-    print(f"Archivo generado: {archivo_salida}")
+    # Reemplazar el archivo final al terminar correctamente
+    archivo_temporal.replace(archivo_salida)
+
+    print("\nEXTRACCION COMPLETADA")
+    print(f"Temporada: {temporada}")
+    print(f"Carreras: {len(resultados_ordenados)}")
+    print(f"Resultados individuales: {total_resultados}")
+    print(f"Archivo: {archivo_salida}")
 
 
 # =====================================
@@ -133,4 +211,4 @@ if __name__ == "__main__":
     for temporada in TEMPORADAS:
         extraer_temporada(temporada)
 
-    print("\nProceso ETL - Fase Extract finalizado.")
+    print("\nProceso de extraccion finalizado.")
