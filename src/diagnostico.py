@@ -61,9 +61,6 @@ print(
     df["estado"].value_counts(dropna=False).head(20)
 )
 
-print("\n3. TIEMPOS FALTANTES POR ESTADO")
-print("=" * 45)
-
 print(
     df.groupby("estado", dropna=False)["tiempo"]
     .agg(
