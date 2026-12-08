@@ -277,6 +277,34 @@ def validar_datos(tablas):
             "Duplicados:",
             dataframe.duplicated().sum()
         )
+    
+    # Analisis detallado de valores nulos
+    if nombre == "fact_resultados":
+
+        print("\nDETALLE DE VALORES NULOS")
+
+        nulos = dataframe.isnull().sum()
+
+        porcentaje = (
+            dataframe.isnull().mean() * 100
+        ).round(2)
+
+        resumen_nulos = pd.DataFrame({
+            "valores_nulos": nulos,
+            "porcentaje": porcentaje
+        })
+
+        resumen_nulos = resumen_nulos[
+            resumen_nulos["valores_nulos"] > 0
+        ]
+
+        print(
+            resumen_nulos.sort_values(
+                by="valores_nulos",
+                ascending=False
+            )
+        )
+
 
 
 # ==========================================
