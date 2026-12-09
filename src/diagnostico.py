@@ -1,13 +1,28 @@
+
 import json
 from pathlib import Path
 import pandas as pd
+
+# =====================================
+# CONFIGURACION
+# =====================================
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
 archivo = ROOT_DIR / "data" / "raw" / "resultados_f1_2025.json"
 
+# =====================================
+# CARGAR DATOS
+# =====================================
+
 with open(archivo, "r", encoding="utf-8") as f:
     datos = json.load(f)
+
+print("\nDATOS CARGADOS CORRECTAMENTE")
+print("=" * 45)
+print("Temporada:", datos["season"])
+print("Carreras:", datos["total_races"])
+
 
 # =====================================
 # 1. INSPECCIONAR VUELTAS RAPIDAS
@@ -35,7 +50,7 @@ for carrera in datos["races"]:
 
 
 # =====================================
-# 2. ANALIZAR TIEMPOS DE CARRERA
+# 2. ANALIZAR ESTADOS DE FINALIZACION
 # =====================================
 
 registros = []
@@ -57,21 +72,40 @@ print("\n2. ESTADOS DE FINALIZACION")
 print("=" * 45)
 
 print(
-    df["estado"].value_counts(dropna=False).head(20)
+    df["estado"].value_counts(dropna=False)
 )
 
-print(
-    df.groupby("estado", dropna=False)["tiempo"]
-    .agg(
-        total="count",
-        faltantes=lambda x: x.isna().sum()
-    )
-    .sort_values("faltantes", ascending=False)
-    .head(20)
-)
 
 # =====================================
-# 4. VELOCIDAD PROMEDIO
+# 3. ANALIZAR TIEMPOS FALTANTES
+# =====================================
+
+print("\n3. TIEMPOS FALTANTES POR ESTADO")
+print("=" * 45)
+
+resumen = df.groupby(
+    "estado",
+    dropna=False
+).agg(
+    total_registros=("tiempo", "size"),
+    tiempos_disponibles=("tiempo", "count"),
+    tiempos_faltantes=("tiempo", lambda x: x.isna().sum())
+)
+
+print(resumen)
+
+# Comprobar los totales generales
+
+print("\nRESUMEN GENERAL")
+print("-" * 45)
+
+print("Total de registros:", len(df))
+print("Tiempos disponibles:", df["tiempo"].count())
+print("Tiempos faltantes:", df["tiempo"].isna().sum())
+
+
+# =====================================
+# 4. ANALIZAR VELOCIDAD PROMEDIO
 # =====================================
 
 print("\n4. DISPONIBILIDAD DE VELOCIDAD")
@@ -79,6 +113,7 @@ print("=" * 45)
 
 total_fastest_lap = 0
 total_average_speed = 0
+
 for carrera in datos["races"]:
 
     for resultado in carrera["Results"]:
@@ -89,10 +124,44 @@ for carrera in datos["races"]:
 
             total_fastest_lap += 1
 
-            if fastest_lap.get("AverageSpeed", {}).get("speed"):
+            average_speed = fastest_lap.get(
+                "AverageSpeed", {}
+            )
+
+            if average_speed.get("speed") is not None:
                 total_average_speed += 1
 
 print("Registros con FastestLap:", total_fastest_lap)
+
 print("Registros con AverageSpeed:", total_average_speed)
 
-print("\nDIAGNOSTICO FINALIZADO")
+print(
+    "Registros sin AverageSpeed:",
+    total_fastest_lap - total_average_speed
+)
+
+
+# =====================================
+# 5. RESUMEN DE CALIDAD DE DATOS
+# =====================================
+
+print("\n5. RESUMEN DE CALIDAD DE DATOS")
+print("=" * 45)
+
+print("Filas:", len(df))
+print("Columnas:", len(df.columns))
+
+print("\nValores nulos por columna:")
+
+print(df.isnull().sum())
+
+print("\nDuplicados:", df.duplicated().sum())
+
+
+# =====================================
+# FINALIZACION
+# =====================================
+
+print("\n" + "=" * 45)
+print("DIAGNOSTICO FINALIZADO")
+print("=" * 45)
