@@ -79,7 +79,6 @@ print("=" * 45)
 
 total_fastest_lap = 0
 total_average_speed = 0
-
 for carrera in datos["races"]:
 
     for resultado in carrera["Results"]:
