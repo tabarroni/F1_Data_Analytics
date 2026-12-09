@@ -122,10 +122,6 @@ def transformar_datos(datos):
 
             tiempo_vuelta = vuelta_rapida.get("Time", {})
 
-            promedio_velocidad = vuelta_rapida.get(
-                "AverageSpeed", {}
-            )
-
             tiempo_carrera = resultado.get("Time", {})
 
             registros_resultados.append({
@@ -149,10 +145,7 @@ def transformar_datos(datos):
 
                 "rango_vuelta_rapida": vuelta_rapida.get("rank"),
                 "numero_vuelta_rapida": vuelta_rapida.get("lap"),
-                "tiempo_vuelta_rapida": tiempo_vuelta.get("time"),
-
-                "velocidad_promedio_vuelta_rapida":
-                    promedio_velocidad.get("speed")
+                "tiempo_vuelta_rapida": tiempo_vuelta.get("time")
             })
 
     # ======================================
@@ -183,8 +176,7 @@ def transformar_datos(datos):
         "vueltas",
         "parrilla_salida",
         "rango_vuelta_rapida",
-        "numero_vuelta_rapida",
-        "velocidad_promedio_vuelta_rapida"
+        "numero_vuelta_rapida"
     ]
 
     for columna in columnas_numericas:
