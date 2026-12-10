@@ -63,7 +63,6 @@ def transformar_datos(datos):
         # ----------------------------------
         # DIMENSION CARRERAS
         # ----------------------------------
-
         registros_carreras[carrera_id] = {
             "carrera_id": carrera_id,
             "temporada": temporada,
