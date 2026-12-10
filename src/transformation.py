@@ -76,7 +76,6 @@ def transformar_datos(datos):
             "localidad": ubicacion.get("locality"),
             "pais": ubicacion.get("country")
         }
-
         # Recorrer resultados de cada carrera
         for resultado in carrera.get("Results", []):
 
