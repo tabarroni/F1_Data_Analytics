@@ -89,7 +89,6 @@ def transformar_datos(datos):
             # ----------------------------------
             # DIMENSION PILOTOS
             # ----------------------------------
-
             if piloto_id:
 
                 registros_pilotos[piloto_id] = {
@@ -101,7 +100,6 @@ def transformar_datos(datos):
                     "fecha_nacimiento": piloto.get("dateOfBirth"),
                     "nacionalidad": piloto.get("nationality")
                 }
-
             # ----------------------------------
             # DIMENSION ESCUDERIAS
             # ----------------------------------
