@@ -105,7 +105,6 @@ def transformar_datos(datos):
             # ----------------------------------
             # DIMENSION ESCUDERIAS
             # ----------------------------------
-
             if escuderia_id:
 
                 registros_escuderias[escuderia_id] = {
