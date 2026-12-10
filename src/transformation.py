@@ -112,7 +112,6 @@ def transformar_datos(datos):
                     "nombre": escuderia.get("name"),
                     "nacionalidad": escuderia.get("nationality")
                 }
-
             # ----------------------------------
             # TABLA DE HECHOS
             # ----------------------------------
