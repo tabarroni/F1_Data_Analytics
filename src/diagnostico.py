@@ -22,8 +22,6 @@ print("\nDATOS CARGADOS CORRECTAMENTE")
 print("=" * 45)
 print("Temporada:", datos["season"])
 print("Carreras:", datos["total_races"])
-
-
 # =====================================
 # 1. INSPECCIONAR VUELTAS RAPIDAS
 # =====================================
