@@ -19,10 +19,8 @@ print("Carreras:", datos["total_races"])
 # =====================================
 # 1. INSPECCIONAR VUELTAS RAPIDAS
 # =====================================
-
 print("\n1. ESTRUCTURA DE FASTEST LAP")
 print("=" * 45)
-
 for carrera in datos["races"]:
 
     for resultado in carrera["Results"]:
@@ -44,9 +42,7 @@ for carrera in datos["races"]:
 # =====================================
 # 2. ANALIZAR ESTADOS DE FINALIZACION
 # =====================================
-
 registros = []
-
 for carrera in datos["races"]:
 
     for resultado in carrera["Results"]:
