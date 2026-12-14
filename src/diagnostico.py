@@ -4,7 +4,6 @@ import pandas as pd
 # =====================================
 # CONFIGURACION
 # =====================================
-
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
 archivo = ROOT_DIR / "data" / "raw" / "resultados_f1_2025.json"
