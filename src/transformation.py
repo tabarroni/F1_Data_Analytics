@@ -62,6 +62,7 @@ def transformar_datos(datos):
         # ----------------------------------
         # DIMENSION CARRERAS
         # ----------------------------------
+
         registros_carreras[carrera_id] = {
             "carrera_id": carrera_id,
             "temporada": temporada,
@@ -74,6 +75,7 @@ def transformar_datos(datos):
             "localidad": ubicacion.get("locality"),
             "pais": ubicacion.get("country")
         }
+
         # Recorrer resultados de cada carrera
         for resultado in carrera.get("Results", []):
 
@@ -86,6 +88,7 @@ def transformar_datos(datos):
             # ----------------------------------
             # DIMENSION PILOTOS
             # ----------------------------------
+
             if piloto_id:
 
                 registros_pilotos[piloto_id] = {
@@ -97,9 +100,11 @@ def transformar_datos(datos):
                     "fecha_nacimiento": piloto.get("dateOfBirth"),
                     "nacionalidad": piloto.get("nationality")
                 }
+
             # ----------------------------------
             # DIMENSION ESCUDERIAS
             # ----------------------------------
+
             if escuderia_id:
 
                 registros_escuderias[escuderia_id] = {
@@ -107,6 +112,7 @@ def transformar_datos(datos):
                     "nombre": escuderia.get("name"),
                     "nacionalidad": escuderia.get("nationality")
                 }
+
             # ----------------------------------
             # TABLA DE HECHOS
             # ----------------------------------
@@ -140,9 +146,11 @@ def transformar_datos(datos):
                 "numero_vuelta_rapida": vuelta_rapida.get("lap"),
                 "tiempo_vuelta_rapida": tiempo_vuelta.get("time")
             })
+
     # ======================================
     # CREAR DATAFRAMES
     # ======================================
+
     fact_resultados = pd.DataFrame(registros_resultados)
 
     dim_pilotos = pd.DataFrame(
@@ -177,12 +185,34 @@ def transformar_datos(datos):
             errors="coerce"
         )
 
+    # Convertir vueltas rápidas a enteros anulables
+    # Int64 permite almacenar enteros y valores nulos
+
+    columnas_enteras_nullable = [
+        "rango_vuelta_rapida",
+        "numero_vuelta_rapida"
+    ]
+
+    for columna in columnas_enteras_nullable:
+
+        fact_resultados[columna] = (
+            fact_resultados[columna].astype("Int64")
+        )
+
+    # ----------------------------------
+    # FECHA DE CADA CARRERA
+    # ----------------------------------
+
     fact_resultados["fecha_carrera"] = pd.to_datetime(
         fact_resultados["carrera_id"].map(
             dim_carreras.set_index("carrera_id")["fecha"]
         ),
         errors="coerce"
     )
+
+    # ----------------------------------
+    # FECHAS DE LAS DIMENSIONES
+    # ----------------------------------
 
     dim_carreras["fecha"] = pd.to_datetime(
         dim_carreras["fecha"],
@@ -260,35 +290,36 @@ def validar_datos(tablas):
             "Duplicados:",
             dataframe.duplicated().sum()
         )
-        # Analisis detallado de valores nulos
+
+        # ----------------------------------
+        # ANALISIS DETALLADO DE VALORES NULOS
+        # ----------------------------------
+
         if nombre == "fact_resultados":
-        
+
             print("\nDETALLE DE VALORES NULOS")
-        
+
             nulos = dataframe.isnull().sum()
-        
+
             porcentaje = (
                 dataframe.isnull().mean() * 100
             ).round(2)
-        
+
             resumen_nulos = pd.DataFrame({
                 "valores_nulos": nulos,
                 "porcentaje": porcentaje
             })
-        
+
             resumen_nulos = resumen_nulos[
                 resumen_nulos["valores_nulos"] > 0
             ]
-        
+
             print(
                 resumen_nulos.sort_values(
                     by="valores_nulos",
                     ascending=False
                 )
             )
-    
-    
-
 
 
 # ==========================================
