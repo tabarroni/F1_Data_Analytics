@@ -7,11 +7,9 @@ import pandas as pd
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
 archivo = ROOT_DIR / "data" / "raw" / "resultados_f1_2025.json"
-
 # =====================================
 # CARGAR DATOS
 # =====================================
-
 with open(archivo, "r", encoding="utf-8") as f:
     datos = json.load(f)
 
