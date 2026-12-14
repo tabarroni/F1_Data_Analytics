@@ -12,7 +12,6 @@ archivo = ROOT_DIR / "data" / "raw" / "resultados_f1_2025.json"
 # =====================================
 with open(archivo, "r", encoding="utf-8") as f:
     datos = json.load(f)
-
 print("\nDATOS CARGADOS CORRECTAMENTE")
 print("=" * 45)
 print("Temporada:", datos["season"])
