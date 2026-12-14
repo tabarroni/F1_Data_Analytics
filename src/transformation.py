@@ -141,11 +141,9 @@ def transformar_datos(datos):
                 "numero_vuelta_rapida": vuelta_rapida.get("lap"),
                 "tiempo_vuelta_rapida": tiempo_vuelta.get("time")
             })
-
     # ======================================
     # CREAR DATAFRAMES
     # ======================================
-
     fact_resultados = pd.DataFrame(registros_resultados)
 
     dim_pilotos = pd.DataFrame(
