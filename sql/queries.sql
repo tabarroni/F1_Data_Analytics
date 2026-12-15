@@ -63,3 +63,33 @@ GROUP BY
 ORDER BY
     puntos_totales DESC,
     victorias DESC;
+
+-- =====================================================
+-- 3. Victorias por piloto
+-- =====================================================
+
+SELECT
+    p.nombre,
+    p.apellido,
+    COUNT(*) AS victorias
+
+FROM fact_resultados r
+
+INNER JOIN dim_pilotos p
+    ON r.piloto_id = p.piloto_id
+
+INNER JOIN dim_carreras c
+    ON r.carrera_id = c.carrera_id
+
+WHERE
+    c.temporada = 2025
+    AND r.posicion = 1
+
+GROUP BY
+    p.piloto_id,
+    p.nombre,
+    p.apellido
+
+ORDER BY
+    victorias DESC,
+    p.apellido ASC;
