@@ -1,4 +1,3 @@
-
 -- =====================================================
 -- F1 DATA ANALYTICS
 -- Análisis de la temporada 2025
