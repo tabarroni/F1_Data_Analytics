@@ -31,3 +31,36 @@ GROUP BY
 
 ORDER BY
     puntos_totales DESC;
+
+
+-- =====================================================
+-- 2. Ranking de escuderias por puntos
+-- =====================================================
+
+SELECT
+    e.nombre AS escuderia,
+    SUM(r.puntos) AS puntos_totales,
+
+    COUNT(*) FILTER (
+        WHERE r.posicion = 1
+    ) AS victorias,
+
+    COUNT(DISTINCT r.piloto_id) AS pilotos_utilizados
+
+FROM fact_resultados r
+
+INNER JOIN dim_escuderias e
+    ON r.escuderia_id = e.escuderia_id
+
+INNER JOIN dim_carreras c
+    ON r.carrera_id = c.carrera_id
+
+WHERE c.temporada = 2025
+
+GROUP BY
+    e.escuderia_id,
+    e.nombre
+
+ORDER BY
+    puntos_totales DESC,
+    victorias DESC;
