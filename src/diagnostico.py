@@ -37,8 +37,6 @@ for carrera in datos["races"]:
         continue
 
     break
-
-
 # =====================================
 # 2. ANALIZAR ESTADOS DE FINALIZACION
 # =====================================
