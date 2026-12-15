@@ -129,3 +129,35 @@ GROUP BY
 ORDER BY
     posicion_promedio ASC,
     p.apellido ASC;
+
+
+-- =====================================================
+-- 5. Abandonos por piloto
+-- =====================================================
+
+SELECT
+    p.nombre,
+    p.apellido,
+
+    COUNT(*) AS abandonos
+
+FROM fact_resultados r
+
+INNER JOIN dim_pilotos p
+    ON r.piloto_id = p.piloto_id
+
+INNER JOIN dim_carreras c
+    ON r.carrera_id = c.carrera_id
+
+WHERE
+    c.temporada = 2025
+    AND r.estado = 'Retired'
+
+GROUP BY
+    p.piloto_id,
+    p.nombre,
+    p.apellido
+
+ORDER BY
+    abandonos DESC,
+    p.apellido ASC;
