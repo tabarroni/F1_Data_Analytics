@@ -93,3 +93,39 @@ GROUP BY
 ORDER BY
     victorias DESC,
     p.apellido ASC;
+
+-- =====================================================
+-- 4. Posicion promedio por piloto
+-- =====================================================
+
+SELECT
+    p.nombre,
+    p.apellido,
+
+    ROUND(
+        AVG(r.posicion),
+        2
+    ) AS posicion_promedio,
+
+    COUNT(r.posicion) AS carreras_con_posicion
+
+FROM fact_resultados r
+
+INNER JOIN dim_pilotos p
+    ON r.piloto_id = p.piloto_id
+
+INNER JOIN dim_carreras c
+    ON r.carrera_id = c.carrera_id
+
+WHERE
+    c.temporada = 2025
+    AND r.posicion IS NOT NULL
+
+GROUP BY
+    p.piloto_id,
+    p.nombre,
+    p.apellido
+
+ORDER BY
+    posicion_promedio ASC,
+    p.apellido ASC;
