@@ -178,7 +178,6 @@ def cargar_datos():
 
     print("\n¡Carga ETL completada correctamente!")
 
-
 # --------------------------------------------------
 # 6. EJECUCIÓN PRINCIPAL
 # --------------------------------------------------
