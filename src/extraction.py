@@ -25,8 +25,6 @@ HEADERS = {
 
 session = requests.Session()
 session.headers.update(HEADERS)
-
-
 # =====================================
 # CONSULTAR API CON REINTENTOS
 # =====================================
