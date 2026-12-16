@@ -161,3 +161,39 @@ GROUP BY
 ORDER BY
     abandonos DESC,
     p.apellido ASC;
+
+SELECT
+    c.temporada,
+    p.nombre || ' ' || p.apellido AS piloto,
+    SUM(f.puntos) AS puntos_totales,
+    COUNT(*) FILTER (WHERE f.posicion = 1) AS victorias
+FROM fact_resultados f
+JOIN dim_carreras c
+    ON f.carrera_id = c.carrera_id
+JOIN dim_pilotos p
+    ON f.piloto_id = p.piloto_id
+GROUP BY
+    c.temporada,
+    p.piloto_id,
+    p.nombre,
+    p.apellido
+ORDER BY
+    c.temporada,
+    puntos_totales DESC;
+    SELECT
+    c.temporada,
+    e.nombre AS escuderia,
+    SUM(f.puntos) AS puntos_totales,
+    COUNT(*) FILTER (WHERE f.posicion = 1) AS victorias
+FROM fact_resultados f
+JOIN dim_carreras c
+    ON f.carrera_id = c.carrera_id
+JOIN dim_escuderias_temporada e
+    ON f.escuderia_temporada_id = e.escuderia_temporada_id
+GROUP BY
+    c.temporada,
+    e.escuderia_temporada_id,
+    e.nombre
+ORDER BY
+    c.temporada,
+    puntos_totales DESC;
