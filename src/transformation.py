@@ -1,11 +1,9 @@
 from pathlib import Path
 import json
 import pandas as pd
-
 # ==========================================
 # CONFIGURACION
 # ==========================================
-
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
 RAW_DIR = ROOT_DIR / "data" / "raw"
