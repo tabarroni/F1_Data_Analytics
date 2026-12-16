@@ -1,0 +1,112 @@
+﻿escuderia_temporada_id,escuderia_id,temporada,nombre,nacionalidad
+mercedes_2015,mercedes,2015,Mercedes,German
+ferrari_2015,ferrari,2015,Ferrari,Italian
+williams_2015,williams,2015,Williams,British
+sauber_2015,sauber,2015,Sauber,Swiss
+red_bull_2015,red_bull,2015,Red Bull,Austrian
+force_india_2015,force_india,2015,Force India,Indian
+toro_rosso_2015,toro_rosso,2015,Toro Rosso,Italian
+mclaren_2015,mclaren,2015,McLaren,British
+lotus_f1_2015,lotus_f1,2015,Lotus F1,British
+manor_2015,manor,2015,Manor Marussia,British
+mercedes_2016,mercedes,2016,Mercedes,German
+ferrari_2016,ferrari,2016,Ferrari,Italian
+red_bull_2016,red_bull,2016,Red Bull,Austrian
+williams_2016,williams,2016,Williams,British
+haas_2016,haas,2016,Haas F1 Team,American
+force_india_2016,force_india,2016,Force India,Indian
+toro_rosso_2016,toro_rosso,2016,Toro Rosso,Italian
+renault_2016,renault,2016,Renault,French
+mclaren_2016,mclaren,2016,McLaren,British
+sauber_2016,sauber,2016,Sauber,Swiss
+manor_2016,manor,2016,Manor Marussia,British
+ferrari_2017,ferrari,2017,Ferrari,Italian
+mercedes_2017,mercedes,2017,Mercedes,German
+red_bull_2017,red_bull,2017,Red Bull,Austrian
+williams_2017,williams,2017,Williams,British
+force_india_2017,force_india,2017,Force India,Indian
+toro_rosso_2017,toro_rosso,2017,Toro Rosso,Italian
+renault_2017,renault,2017,Renault,French
+sauber_2017,sauber,2017,Sauber,Swiss
+mclaren_2017,mclaren,2017,McLaren,British
+haas_2017,haas,2017,Haas F1 Team,American
+ferrari_2018,ferrari,2018,Ferrari,Italian
+mercedes_2018,mercedes,2018,Mercedes,German
+red_bull_2018,red_bull,2018,Red Bull,Austrian
+mclaren_2018,mclaren,2018,McLaren,British
+renault_2018,renault,2018,Renault,French
+force_india_2018,force_india,2018,Force India,Indian
+sauber_2018,sauber,2018,Sauber,Swiss
+williams_2018,williams,2018,Williams,British
+toro_rosso_2018,toro_rosso,2018,Toro Rosso,Italian
+haas_2018,haas,2018,Haas F1 Team,American
+mercedes_2019,mercedes,2019,Mercedes,German
+red_bull_2019,red_bull,2019,Red Bull,Austrian
+ferrari_2019,ferrari,2019,Ferrari,Italian
+haas_2019,haas,2019,Haas F1 Team,American
+renault_2019,renault,2019,Renault,French
+alfa_2019,alfa,2019,Alfa Romeo,Swiss
+racing_point_2019,racing_point,2019,Racing Point,British
+toro_rosso_2019,toro_rosso,2019,Toro Rosso,Italian
+mclaren_2019,mclaren,2019,McLaren,British
+williams_2019,williams,2019,Williams,British
+mercedes_2020,mercedes,2020,Mercedes,German
+ferrari_2020,ferrari,2020,Ferrari,Italian
+mclaren_2020,mclaren,2020,McLaren,British
+racing_point_2020,racing_point,2020,Racing Point,British
+alphatauri_2020,alphatauri,2020,AlphaTauri,Italian
+renault_2020,renault,2020,Renault,French
+alfa_2020,alfa,2020,Alfa Romeo,Swiss
+williams_2020,williams,2020,Williams,British
+red_bull_2020,red_bull,2020,Red Bull,Austrian
+haas_2020,haas,2020,Haas F1 Team,American
+mercedes_2021,mercedes,2021,Mercedes,German
+red_bull_2021,red_bull,2021,Red Bull,Austrian
+mclaren_2021,mclaren,2021,McLaren,British
+ferrari_2021,ferrari,2021,Ferrari,Italian
+alphatauri_2021,alphatauri,2021,AlphaTauri,Italian
+aston_martin_2021,aston_martin,2021,Aston Martin,British
+alfa_2021,alfa,2021,Alfa Romeo,Swiss
+alpine_2021,alpine,2021,Alpine F1 Team,French
+williams_2021,williams,2021,Williams,British
+haas_2021,haas,2021,Haas F1 Team,American
+ferrari_2022,ferrari,2022,Ferrari,Italian
+mercedes_2022,mercedes,2022,Mercedes,German
+haas_2022,haas,2022,Haas F1 Team,American
+alfa_2022,alfa,2022,Alfa Romeo,Swiss
+alpine_2022,alpine,2022,Alpine F1 Team,French
+alphatauri_2022,alphatauri,2022,AlphaTauri,Italian
+aston_martin_2022,aston_martin,2022,Aston Martin,British
+williams_2022,williams,2022,Williams,British
+mclaren_2022,mclaren,2022,McLaren,British
+red_bull_2022,red_bull,2022,Red Bull,Austrian
+red_bull_2023,red_bull,2023,Red Bull,Austrian
+aston_martin_2023,aston_martin,2023,Aston Martin,British
+ferrari_2023,ferrari,2023,Ferrari,Italian
+mercedes_2023,mercedes,2023,Mercedes,German
+alfa_2023,alfa,2023,Alfa Romeo,Swiss
+alpine_2023,alpine,2023,Alpine F1 Team,French
+williams_2023,williams,2023,Williams,British
+alphatauri_2023,alphatauri,2023,AlphaTauri,Italian
+haas_2023,haas,2023,Haas F1 Team,American
+mclaren_2023,mclaren,2023,McLaren,British
+red_bull_2024,red_bull,2024,Red Bull,Austrian
+ferrari_2024,ferrari,2024,Ferrari,Italian
+mercedes_2024,mercedes,2024,Mercedes,German
+mclaren_2024,mclaren,2024,McLaren,British
+aston_martin_2024,aston_martin,2024,Aston Martin,British
+sauber_2024,sauber,2024,Sauber,Swiss
+haas_2024,haas,2024,Haas F1 Team,American
+rb_2024,rb,2024,RB F1 Team,Italian
+williams_2024,williams,2024,Williams,British
+alpine_2024,alpine,2024,Alpine F1 Team,French
+mclaren_2025,mclaren,2025,McLaren,British
+red_bull_2025,red_bull,2025,Red Bull,Austrian
+mercedes_2025,mercedes,2025,Mercedes,German
+williams_2025,williams,2025,Williams,British
+aston_martin_2025,aston_martin,2025,Aston Martin,British
+sauber_2025,sauber,2025,Sauber,Swiss
+ferrari_2025,ferrari,2025,Ferrari,Italian
+alpine_2025,alpine,2025,Alpine F1 Team,French
+rb_2025,rb,2025,RB F1 Team,Italian
+haas_2025,haas,2025,Haas F1 Team,American
