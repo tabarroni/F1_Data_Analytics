@@ -11,7 +11,7 @@ import requests
 BASE_URL = "https://api.jolpi.ca/ergast/f1"
 
 # Temporadas históricas pendientes
-TEMPORADAS = list(range(2015, 2025))
+TEMPORADAS = list(range(2015, 2024))
 
 LIMIT = 100
 MAX_REINTENTOS = 5
