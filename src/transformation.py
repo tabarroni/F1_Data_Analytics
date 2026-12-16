@@ -12,10 +12,7 @@ PROCESSED_DIR = ROOT_DIR / "data" / "processed"
 PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 
 TEMPORADA = 2025
-
 ARCHIVO_ENTRADA = RAW_DIR / f"resultados_f1_{TEMPORADA}.json"
-
-
 # ==========================================
 # FUNCION DE LECTURA
 # ==========================================
