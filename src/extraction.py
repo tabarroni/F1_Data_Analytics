@@ -5,7 +5,6 @@ import requests
 # =====================================
 # CONFIGURACION
 # =====================================
-
 BASE_URL = "https://api.jolpi.ca/ergast/f1"
 TEMPORADAS = [2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015]
 
@@ -196,7 +195,6 @@ def extraer_temporada(temporada):
     print(f"Carreras: {len(resultados_ordenados)}")
     print(f"Resultados individuales: {total_resultados}")
     print(f"Archivo: {archivo_salida}")
-
 
 # =====================================
 # EJECUCION PRINCIPAL
