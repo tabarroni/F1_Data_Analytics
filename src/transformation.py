@@ -294,7 +294,6 @@ def validar_datos(tablas):
         # ----------------------------------
         # ANALISIS DETALLADO DE VALORES NULOS
         # ----------------------------------
-
         if nombre == "fact_resultados":
 
             print("\nDETALLE DE VALORES NULOS")
