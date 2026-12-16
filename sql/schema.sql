@@ -1,4 +1,3 @@
-
 -- =====================================================
 -- PROYECTO: F1 DATA ANALYTICS
 -- BASE DE DATOS: f1_data_warehouse
