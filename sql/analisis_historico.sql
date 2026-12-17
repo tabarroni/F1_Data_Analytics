@@ -221,3 +221,70 @@ ORDER BY
     c.ronda
 
 LIMIT 20;
+-- ==========================================
+-- ANALISIS 9: CARRERAS DISPUTADAS POR PILOTO
+-- Periodo: 2015-2025
+-- ==========================================
+
+SELECT
+    p.nombre || ' ' || p.apellido AS piloto,
+
+    COUNT(*) AS carreras_registradas,
+
+    COUNT(*) FILTER (
+        WHERE f.posicion IS NOT NULL
+    ) AS resultados_con_posicion,
+
+    SUM(f.puntos) AS puntos_totales,
+
+    ROUND(
+        AVG(f.puntos),
+        2
+    ) AS promedio_puntos
+
+FROM fact_resultados f
+
+JOIN dim_pilotos p
+    ON f.piloto_id = p.piloto_id
+
+GROUP BY
+    p.piloto_id,
+    p.nombre,
+    p.apellido
+
+ORDER BY
+    carreras_registradas DESC;
+    -- ==========================================
+-- ANALISIS 10: PORCENTAJE DE CARRERAS CON PUNTOS
+-- Periodo: 2015-2025
+-- ==========================================
+
+SELECT
+    p.nombre || ' ' || p.apellido AS piloto,
+
+    COUNT(*) AS carreras_registradas,
+
+    COUNT(*) FILTER (
+        WHERE f.puntos > 0
+    ) AS carreras_con_puntos,
+
+    ROUND(
+        COUNT(*) FILTER (
+            WHERE f.puntos > 0
+        ) * 100.0 / COUNT(*),
+        2
+    ) AS porcentaje_carreras_con_puntos
+
+FROM fact_resultados f
+
+JOIN dim_pilotos p
+    ON f.piloto_id = p.piloto_id
+
+GROUP BY
+    p.piloto_id,
+    p.nombre,
+    p.apellido
+
+ORDER BY
+    porcentaje_carreras_con_puntos DESC,
+    carreras_registradas DESC;
