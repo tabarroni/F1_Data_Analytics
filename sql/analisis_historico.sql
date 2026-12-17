@@ -27,7 +27,6 @@ ORDER BY
 -- ANALISIS 2: CAMPEONATO DE CONSTRUCTORES
 -- Periodo: 2015-2025
 -- ==========================================
-
 -- Pegar aqui la consulta de constructores
 SELECT
     c.temporada,
