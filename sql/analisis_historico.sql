@@ -2,9 +2,7 @@
 -- ANALISIS 1: CAMPEONATO DE PILOTOS
 -- Periodo: 2015-2025
 -- ==========================================
-
 -- Pegar aqui la consulta de pilotos
-
 SELECT
     c.temporada,
     p.nombre || ' ' || p.apellido AS piloto,
