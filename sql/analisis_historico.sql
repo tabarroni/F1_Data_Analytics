@@ -101,3 +101,30 @@ GROUP BY
 
 ORDER BY
     podios_totales DESC;
+    -- ==========================================
+-- ANALISIS 5: EVOLUCION DE PUNTOS POR PILOTO
+-- Periodo: 2015-2025
+-- ==========================================
+
+SELECT
+    c.temporada,
+    p.nombre || ' ' || p.apellido AS piloto,
+    SUM(f.puntos) AS puntos_totales
+
+FROM fact_resultados f
+
+JOIN dim_carreras c
+    ON f.carrera_id = c.carrera_id
+
+JOIN dim_pilotos p
+    ON f.piloto_id = p.piloto_id
+
+GROUP BY
+    c.temporada,
+    p.piloto_id,
+    p.nombre,
+    p.apellido
+
+ORDER BY
+    piloto,
+    c.temporada;
