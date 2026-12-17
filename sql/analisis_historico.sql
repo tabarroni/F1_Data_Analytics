@@ -188,3 +188,36 @@ GROUP BY
 ORDER BY
     c.temporada,
     puntos_totales DESC;
+
+-- ==========================================
+-- ANALISIS 8: MEJORES RESULTADOS POR CARRERA
+-- Periodo: 2015-2025
+-- ==========================================
+
+SELECT
+    c.temporada,
+    c.nombre_carrera,
+    p.nombre || ' ' || p.apellido AS piloto,
+    e.nombre AS escuderia,
+    f.posicion,
+    f.puntos
+
+FROM fact_resultados f
+
+JOIN dim_carreras c
+    ON f.carrera_id = c.carrera_id
+
+JOIN dim_pilotos p
+    ON f.piloto_id = p.piloto_id
+
+JOIN dim_escuderias_temporada e
+    ON f.escuderia_temporada_id = e.escuderia_temporada_id
+
+WHERE f.puntos > 0
+
+ORDER BY
+    f.puntos DESC,
+    c.temporada,
+    c.ronda
+
+LIMIT 20;
