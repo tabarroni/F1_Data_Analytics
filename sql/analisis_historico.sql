@@ -63,3 +63,41 @@ GROUP BY
 ORDER BY
     victorias_totales DESC,
     puntos_totales DESC;
+    -- ==========================================
+-- ANALISIS 4: PODIOS POR PILOTO
+-- Periodo: 2015-2025
+-- ==========================================
+
+SELECT
+    p.nombre || ' ' || p.apellido AS piloto,
+
+    COUNT(*) FILTER (
+        WHERE f.posicion = 1
+    ) AS primeros_lugares,
+
+    COUNT(*) FILTER (
+        WHERE f.posicion = 2
+    ) AS segundos_lugares,
+
+    COUNT(*) FILTER (
+        WHERE f.posicion = 3
+    ) AS terceros_lugares,
+
+    COUNT(*) FILTER (
+        WHERE f.posicion IN (1, 2, 3)
+    ) AS podios_totales
+
+FROM fact_resultados f
+
+JOIN dim_pilotos p
+    ON f.piloto_id = p.piloto_id
+
+WHERE f.posicion IN (1, 2, 3)
+
+GROUP BY
+    p.piloto_id,
+    p.nombre,
+    p.apellido
+
+ORDER BY
+    podios_totales DESC;
