@@ -43,3 +43,23 @@ GROUP BY
 ORDER BY
     c.temporada,
     puntos_totales DESC;
+    -- ==========================================
+-- ANALISIS 3: PILOTOS CON MAS VICTORIAS
+-- Periodo: 2015-2025
+-- ==========================================
+
+SELECT
+    p.nombre || ' ' || p.apellido AS piloto,
+    COUNT(*) AS victorias_totales,
+    SUM(f.puntos) AS puntos_totales
+FROM fact_resultados f
+JOIN dim_pilotos p
+    ON f.piloto_id = p.piloto_id
+WHERE f.posicion = 1
+GROUP BY
+    p.piloto_id,
+    p.nombre,
+    p.apellido
+ORDER BY
+    victorias_totales DESC,
+    puntos_totales DESC;
