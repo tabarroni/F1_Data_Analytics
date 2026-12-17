@@ -154,3 +154,37 @@ GROUP BY
 
 ORDER BY
     puntos_totales DESC;
+-- ==========================================
+-- ANALISIS 7: EVOLUCION DE ESCUDERIAS
+-- Periodo: 2015-2025
+-- ==========================================
+
+SELECT
+    c.temporada,
+    e.nombre AS escuderia,
+    SUM(f.puntos) AS puntos_totales,
+
+    COUNT(*) FILTER (
+        WHERE f.posicion = 1
+    ) AS victorias,
+
+    COUNT(*) FILTER (
+        WHERE f.posicion IN (1, 2, 3)
+    ) AS podios
+
+FROM fact_resultados f
+
+JOIN dim_carreras c
+    ON f.carrera_id = c.carrera_id
+
+JOIN dim_escuderias_temporada e
+    ON f.escuderia_temporada_id = e.escuderia_temporada_id
+
+GROUP BY
+    c.temporada,
+    e.escuderia_temporada_id,
+    e.nombre
+
+ORDER BY
+    c.temporada,
+    puntos_totales DESC;
