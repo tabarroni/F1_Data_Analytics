@@ -225,7 +225,6 @@ LIMIT 20;
 -- ANALISIS 9: CARRERAS DISPUTADAS POR PILOTO
 -- Periodo: 2015-2025
 -- ==========================================
-
 SELECT
     p.nombre || ' ' || p.apellido AS piloto,
 
