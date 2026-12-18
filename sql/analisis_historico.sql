@@ -254,7 +254,8 @@ GROUP BY
 
 ORDER BY
     carreras_registradas DESC;
-    -- ==========================================
+
+-- ==========================================
 -- ANALISIS 10: PORCENTAJE DE CARRERAS CON PUNTOS
 -- Periodo: 2015-2025
 -- ==========================================
