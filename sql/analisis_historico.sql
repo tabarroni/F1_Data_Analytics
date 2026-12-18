@@ -21,6 +21,7 @@ GROUP BY
 ORDER BY
     c.temporada,
     puntos_totales DESC;
+
 -- ==========================================
 -- ANALISIS 2: CAMPEONATO DE CONSTRUCTORES
 -- Periodo: 2015-2025
@@ -43,11 +44,11 @@ GROUP BY
 ORDER BY
     c.temporada,
     puntos_totales DESC;
-    -- ==========================================
+
+-- ==========================================
 -- ANALISIS 3: PILOTOS CON MAS VICTORIAS
 -- Periodo: 2015-2025
 -- ==========================================
-
 SELECT
     p.nombre || ' ' || p.apellido AS piloto,
     COUNT(*) AS victorias_totales,
@@ -63,11 +64,11 @@ GROUP BY
 ORDER BY
     victorias_totales DESC,
     puntos_totales DESC;
-    -- ==========================================
+    
+-- ==========================================
 -- ANALISIS 4: PODIOS POR PILOTO
 -- Periodo: 2015-2025
 -- ==========================================
-
 SELECT
     p.nombre || ' ' || p.apellido AS piloto,
 
@@ -101,11 +102,11 @@ GROUP BY
 
 ORDER BY
     podios_totales DESC;
-    -- ==========================================
+
+-- ==========================================
 -- ANALISIS 5: EVOLUCION DE PUNTOS POR PILOTO
 -- Periodo: 2015-2025
 -- ==========================================
-
 SELECT
     c.temporada,
     p.nombre || ' ' || p.apellido AS piloto,
@@ -128,11 +129,11 @@ GROUP BY
 ORDER BY
     piloto,
     c.temporada;
+
 -- ==========================================
 -- ANALISIS 6: PUNTOS TOTALES POR ESCUDERIA
 -- Periodo: 2015-2025
 -- ==========================================
-
 SELECT
     e.nombre AS escuderia,
     SUM(f.puntos) AS puntos_totales,
@@ -154,11 +155,11 @@ GROUP BY
 
 ORDER BY
     puntos_totales DESC;
+
 -- ==========================================
 -- ANALISIS 7: EVOLUCION DE ESCUDERIAS
 -- Periodo: 2015-2025
 -- ==========================================
-
 SELECT
     c.temporada,
     e.nombre AS escuderia,
@@ -193,7 +194,6 @@ ORDER BY
 -- ANALISIS 8: MEJORES RESULTADOS POR CARRERA
 -- Periodo: 2015-2025
 -- ==========================================
-
 SELECT
     c.temporada,
     c.nombre_carrera,
@@ -221,6 +221,7 @@ ORDER BY
     c.ronda
 
 LIMIT 20;
+
 -- ==========================================
 -- ANALISIS 9: CARRERAS DISPUTADAS POR PILOTO
 -- Periodo: 2015-2025
