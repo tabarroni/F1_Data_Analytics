@@ -276,10 +276,8 @@ SELECT
     ) AS porcentaje_carreras_con_puntos
 
 FROM fact_resultados f
-
 JOIN dim_pilotos p
     ON f.piloto_id = p.piloto_id
-
 GROUP BY
     p.piloto_id,
     p.nombre,
