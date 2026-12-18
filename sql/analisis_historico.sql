@@ -258,7 +258,6 @@ ORDER BY
 -- ANALISIS 10: PORCENTAJE DE CARRERAS CON PUNTOS
 -- Periodo: 2015-2025
 -- ==========================================
-
 SELECT
     p.nombre || ' ' || p.apellido AS piloto,
 
@@ -274,7 +273,6 @@ SELECT
         ) * 100.0 / COUNT(*),
         2
     ) AS porcentaje_carreras_con_puntos
-
 FROM fact_resultados f
 JOIN dim_pilotos p
     ON f.piloto_id = p.piloto_id
