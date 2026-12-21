@@ -8,6 +8,7 @@ from sqlalchemy import create_engine, URL, text
 # =====================================================
 BASE_DIR = Path(__file__).resolve().parent.parent
 PROCESSED_DIR = BASE_DIR / "data" / "processed"
+
 # =====================================================
 # 2. CONEXION POSTGRESQL
 # =====================================================
@@ -28,7 +29,6 @@ def crear_conexion():
     )
 
     return create_engine(url)
-
 
 # =====================================================
 # 3. FUNCIONES AUXILIARES
@@ -71,7 +71,6 @@ def cargar_csv(nombre):
 # =====================================================
 # 4. LEER Y PREPARAR LOS CSV
 # =====================================================
-
 def preparar_datos():
 
     print("\nLeyendo archivos CSV...")
@@ -133,7 +132,6 @@ def preparar_datos():
 # =====================================================
 # 5. CREAR TABLAS TEMPORALES
 # =====================================================
-
 def crear_tablas_temporales(connection):
 
     nombres = [
@@ -162,7 +160,6 @@ def crear_tablas_temporales(connection):
 # =====================================================
 # 6. CARGAR CSV EN TABLAS TEMPORALES
 # =====================================================
-
 def cargar_tablas_temporales(connection, tablas):
 
     for nombre, df in tablas.items():
@@ -185,7 +182,6 @@ def cargar_tablas_temporales(connection, tablas):
 # =====================================================
 # 7. INSERTAR DIMENSIONES
 # =====================================================
-
 def insertar_dimensiones(connection):
 
     orden = [
@@ -259,7 +255,6 @@ def insertar_dimensiones(connection):
 # =====================================================
 # 8. INSERTAR TABLA DE HECHOS
 # =====================================================
-
 def insertar_resultados(connection):
 
     resultado = connection.execute(
@@ -316,7 +311,6 @@ def insertar_resultados(connection):
 # =====================================================
 # 9. VERIFICAR RESULTADOS
 # =====================================================
-
 def verificar_carga(connection):
 
     print("\n" + "=" * 50)
@@ -407,7 +401,6 @@ def verificar_carga(connection):
 # =====================================================
 # 10. EJECUCION PRINCIPAL
 # =====================================================
-
 def cargar_datos():
 
     engine = crear_conexion()
