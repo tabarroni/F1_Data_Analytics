@@ -24,7 +24,6 @@ for temporada in range(2015, 2026):
             len(carrera.get("Results", []))
             for carrera in carreras
         )
-
         print(
             f"{temporada}: "
             f"{total_carreras} carreras | "
