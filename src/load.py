@@ -33,7 +33,6 @@ def crear_conexion():
 # =====================================================
 # 3. FUNCIONES AUXILIARES
 # =====================================================
-
 def convertir_fecha(valor):
 
     if pd.isna(valor):
