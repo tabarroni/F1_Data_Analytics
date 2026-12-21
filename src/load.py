@@ -3,12 +3,9 @@ from datetime import datetime
 from pathlib import Path
 import pandas as pd
 from sqlalchemy import create_engine, URL, text
-
-
 # =====================================================
 # 1. CONFIGURACION
 # =====================================================
-
 BASE_DIR = Path(__file__).resolve().parent.parent
 PROCESSED_DIR = BASE_DIR / "data" / "processed"
 
