@@ -8,8 +8,6 @@ from sqlalchemy import create_engine, URL, text
 # =====================================================
 BASE_DIR = Path(__file__).resolve().parent.parent
 PROCESSED_DIR = BASE_DIR / "data" / "processed"
-
-
 # =====================================================
 # 2. CONEXION POSTGRESQL
 # =====================================================
