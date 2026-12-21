@@ -5,7 +5,6 @@ import pandas as pd
 # =====================================================
 # 1. CONFIGURACION
 # =====================================================
-
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
 RAW_DIR = ROOT_DIR / "data" / "raw"
@@ -19,7 +18,6 @@ TEMPORADAS = list(range(2015, 2026))
 # =====================================================
 # 2. LECTURA DE DATOS
 # =====================================================
-
 def cargar_datos():
 
     print("=" * 55)
@@ -63,7 +61,6 @@ def cargar_datos():
 # =====================================================
 # 3. TRANSFORMACION
 # =====================================================
-
 def transformar_datos(datos_temporadas):
 
     print("\nTransformando datos historicos...")
