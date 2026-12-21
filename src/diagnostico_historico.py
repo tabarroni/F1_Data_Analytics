@@ -13,11 +13,9 @@ for temporada in range(2015, 2026):
     if not archivo.exists():
         print(f"{temporada}: ARCHIVO NO ENCONTRADO")
         continue
-
     try:
         with open(archivo, "r", encoding="utf-8") as f:
             datos = json.load(f)
-
         carreras = datos["races"]
         total_carreras = len(carreras)
         total_resultados = sum(
