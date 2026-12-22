@@ -340,7 +340,6 @@ def transformar_datos(datos_temporadas):
     # =================================================
     # 7. GUARDAR CSV
     # =================================================
-
     print("\nGuardando archivos CSV...")
 
     for nombre, dataframe in tablas.items():
@@ -363,7 +362,6 @@ def transformar_datos(datos_temporadas):
 # =====================================================
 # 8. VALIDACION DE DATOS
 # =====================================================
-
 def validar_datos(tablas):
 
     print("\n" + "=" * 55)
@@ -389,7 +387,6 @@ def validar_datos(tablas):
     # ---------------------------------------------
     # VALIDAR CLAVES PRIMARIAS
     # ---------------------------------------------
-
     print("\nVALIDACION DE CLAVES")
 
     claves = {
@@ -420,7 +417,6 @@ def validar_datos(tablas):
     # ---------------------------------------------
     # VALIDAR REFERENCIAS
     # ---------------------------------------------
-
     print("\nVALIDACION DE RELACIONES")
 
     ids_pilotos = set(tablas["dim_pilotos"]["piloto_id"])
@@ -466,7 +462,6 @@ def validar_datos(tablas):
     # ---------------------------------------------
     # RESUMEN POR TEMPORADA
     # ---------------------------------------------
-
     print("\nRESULTADOS POR TEMPORADA")
 
     resumen = (
@@ -486,7 +481,6 @@ def validar_datos(tablas):
     # ---------------------------------------------
     # VALIDAR NUMEROS PERMANENTES
     # ---------------------------------------------
-
     nulos_numeros = (
         tablas["dim_pilotos"]["numero_permanente"].isna().sum()
     )
@@ -509,7 +503,6 @@ def validar_datos(tablas):
 # =====================================================
 # 9. EJECUCION PRINCIPAL
 # =====================================================
-
 if __name__ == "__main__":
 
     datos = cargar_datos()
