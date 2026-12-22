@@ -1,9 +1,7 @@
 import getpass
 from sqlalchemy import create_engine, URL, text
-
 # Solicitar la contraseña sin mostrarla en pantalla
 password = getpass.getpass("Contraseña de PostgreSQL: ")
-
 # Configuración de conexión
 url = URL.create(
     drivername="postgresql+psycopg",
