@@ -73,7 +73,6 @@ def transformar_datos(datos_temporadas):
     # -------------------------------------------------
     # RECORRER TODAS LAS TEMPORADAS
     # -------------------------------------------------
-
     for datos in datos_temporadas:
 
         temporada_archivo = int(datos["season"])
@@ -98,7 +97,6 @@ def transformar_datos(datos_temporadas):
             # -----------------------------------------
             # DIMENSION CARRERAS
             # -----------------------------------------
-
             registros_carreras[carrera_id] = {
                 "carrera_id": carrera_id,
                 "temporada": temporada,
@@ -115,7 +113,6 @@ def transformar_datos(datos_temporadas):
             # -----------------------------------------
             # RESULTADOS DE CADA CARRERA
             # -----------------------------------------
-
             for resultado in carrera.get("Results", []):
 
                 piloto = resultado.get("Driver", {})
@@ -133,7 +130,6 @@ def transformar_datos(datos_temporadas):
                 # -------------------------------------
                 # DIMENSION PILOTOS
                 # -------------------------------------
-
                 if piloto_id not in registros_pilotos:
 
                     registros_pilotos[piloto_id] = {
@@ -153,7 +149,6 @@ def transformar_datos(datos_temporadas):
                 # -------------------------------------
                 # DIMENSION ESCUDERIAS
                 # -------------------------------------
-
                 # Preferimos la informacion de la temporada
                 # mas reciente para conservar los nombres
                 # actuales de la dimension original.
@@ -175,7 +170,6 @@ def transformar_datos(datos_temporadas):
                 # -------------------------------------
                 # DIMENSION ESCUDERIAS POR TEMPORADA
                 # -------------------------------------
-
                 escuderia_temporada_id = (
                     f"{escuderia_id}_{temporada}"
                 )
@@ -200,7 +194,6 @@ def transformar_datos(datos_temporadas):
                 # -------------------------------------
                 # TABLA DE HECHOS
                 # -------------------------------------
-
                 vuelta_rapida = resultado.get("FastestLap") or {}
 
                 tiempo_vuelta = vuelta_rapida.get("Time") or {}
@@ -237,7 +230,6 @@ def transformar_datos(datos_temporadas):
     # =================================================
     # 4. CREAR DATAFRAMES
     # =================================================
-
     fact_resultados = pd.DataFrame(registros_resultados)
 
     dim_pilotos = pd.DataFrame(
@@ -267,7 +259,6 @@ def transformar_datos(datos_temporadas):
     # =================================================
     # 5. LIMPIEZA Y TIPOS DE DATOS
     # =================================================
-
     columnas_numericas = [
         "numero_coche",
         "posicion",
@@ -308,7 +299,6 @@ def transformar_datos(datos_temporadas):
     # ---------------------------------------------
     # FECHAS
     # ---------------------------------------------
-
     dim_carreras["fecha"] = pd.to_datetime(
         dim_carreras["fecha"],
         errors="coerce"
